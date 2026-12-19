@@ -18,8 +18,11 @@ class _FormPageState extends State<FormPage> {
   double tuoi = 20;
 
   String? kiemTra(String? value) {
-    if (value == null || value.trim().length <= 3) {
-      return 'Nhập trên 3 ký tự';
+    if (value == null || value.trim().isEmpty) {
+      return 'Vui lòng nhập thông tin';
+    }
+    if (value.trim().length <= 3) {
+      return 'Ít nhất 4 ký tự';
     }
     return null;
   }
@@ -27,6 +30,7 @@ class _FormPageState extends State<FormPage> {
   Future<void> chonNgay() async {
     DateTime? ngay = await showDatePicker(
       context: context,
+      confirmText: 'Chọn',
       initialDate: DateTime.now(),
       firstDate: DateTime(1900),
       lastDate: DateTime.now(),
@@ -49,7 +53,7 @@ class _FormPageState extends State<FormPage> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Đóng'),
+              child: const Text('Xác nhận'),
             ),
           ],
         ),
@@ -71,98 +75,97 @@ class _FormPageState extends State<FormPage> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
-      child: Form(
-        key: formKey,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text('Thông tin người dùng'),
-            const SizedBox(height: 20),
+    return Scaffold(
+      appBar: AppBar(title: const Text('Đăng ký thông tin')),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Form(
+          key: formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Text(
+                'Thông tin cá nhân',
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 20),
 
-            Row(
-              children: [
-                Expanded(
-                  child: TextFormField(
-                    controller: ho,
-                    decoration: const InputDecoration(
-                      labelText: 'Họ',
-                    ),
-                    validator: kiemTra,
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: TextFormField(
-                    controller: ten,
-                    decoration: const InputDecoration(
-                      labelText: 'Tên',
-                    ),
-                    validator: kiemTra,
-                  ),
-                ),
-              ],
-            ),
-
-            const SizedBox(height: 20),
-
-            const Text('Giới tính'),
-
-            RadioGroup<String>(
-              groupValue: gioiTinh,
-              onChanged: (value) {
-                setState(() {
-                  gioiTinh = value!;
-                });
-              },
-              child: const Row(
+              Row(
                 children: [
-                  Radio<String>(value: 'Nam'),
-                  Text('Nam'),
-                  Radio<String>(value: 'Nữ'),
-                  Text('Nữ'),
+                  Expanded(
+                    child: TextFormField(
+                      controller: ho,
+                      decoration: const InputDecoration(labelText: 'Họ'),
+                      validator: kiemTra,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: TextFormField(
+                      controller: ten,
+                      decoration: const InputDecoration(labelText: 'Tên'),
+                      validator: kiemTra,
+                    ),
+                  ),
                 ],
               ),
-            ),
 
-            Text('Tuổi: ${tuoi.toInt()}'),
+              const SizedBox(height: 20),
 
-            Slider(
-              value: tuoi,
-              min: 0,
-              max: 100,
-              divisions: 100,
-              onChanged: (value) {
-                setState(() {
-                  tuoi = value;
-                });
-              },
-            ),
+              const Text('Giới tính'),
 
-            TextFormField(
-              controller: ngaySinh,
-              readOnly: true,
-              onTap: chonNgay,
-              decoration: const InputDecoration(
-                labelText: 'Ngày sinh',
-                suffixIcon: Icon(Icons.calendar_today),
+              RadioGroup<String>(
+                groupValue: gioiTinh,
+                onChanged: (value) {
+                  setState(() {
+                    gioiTinh = value!;
+                  });
+                },
+                child: const Row(
+                  children: [
+                    Radio<String>(value: 'Nam'),
+                    Text('Nam'),
+                    Radio<String>(value: 'Nữ'),
+                    Text('Nữ'),
+                  ],
+                ),
               ),
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return 'Vui lòng chọn ngày sinh';
-                }
-                return null;
-              },
-            ),
 
-            const SizedBox(height: 20),
+              Text('Tuổi: ${tuoi.toInt()}'),
 
-            ElevatedButton(
-              onPressed: dangKy,
-              child: const Text('Đăng ký'),
-            ),
-          ],
+              Slider(
+                value: tuoi,
+                min: 0,
+                max: 100,
+                divisions: 100,
+                onChanged: (value) {
+                  setState(() {
+                    tuoi = value;
+                  });
+                },
+              ),
+
+              TextFormField(
+                controller: ngaySinh,
+                readOnly: true,
+                onTap: chonNgay,
+                decoration: const InputDecoration(
+                  labelText: 'Ngày sinh',
+                  suffixIcon: Icon(Icons.calendar_today),
+                ),
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return 'Vui lòng chọn ngày sinh';
+                  }
+                  return null;
+                },
+              ),
+
+              const SizedBox(height: 20),
+
+              ElevatedButton(onPressed: dangKy, child: const Text('Đăng ký')),
+            ],
+          ),
         ),
       ),
     );
