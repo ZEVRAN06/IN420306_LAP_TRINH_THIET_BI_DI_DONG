@@ -45,20 +45,20 @@ class MyApp extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     ClipOval(
-                      child: Image.network(
-                        'https://i.pravatar.cc/150?img=12',
-                        width: 120,
-                        height: 120,
+                      child: Image.asset(
+                        'assets/images/avt.jpg',
+                        width: 130,
+                        height: 130,
                         fit: BoxFit.cover,
                       ),
                     ),
-
                     const SizedBox(height: 20),
 
                     const Text(
-                      'Nguyễn Văn A',
+                      'TRƯƠNG THỊ HUỲNH NHƯ',
+                      textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontSize: 25,
+                        fontSize: 20,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -66,7 +66,7 @@ class MyApp extends StatelessWidget {
                     const SizedBox(height: 8),
 
                     const Text(
-                      'Sinh viên Công nghệ thông tin',
+                      'Sinh viên Đại Học Đồng Tháp',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 16,
@@ -82,7 +82,7 @@ class MyApp extends StatelessWidget {
                       children: [
                         Icon(Icons.badge, color: Colors.blue),
                         SizedBox(width: 12),
-                        Text('MSSV: 123456789'),
+                        Text('MSSV: 0024416008'),
                       ],
                     ),
 
@@ -92,7 +92,7 @@ class MyApp extends StatelessWidget {
                       children: [
                         Icon(Icons.school, color: Colors.blue),
                         SizedBox(width: 12),
-                        Text('Lớp: CNTT'),
+                        Text('Lớp: ĐHCNTT24A-IT'),
                       ],
                     ),
 
